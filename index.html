@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help Me Play GTA VI Before 2027 Comes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="style.css"></head>
+<body>
+<!-- 100% ad-free page: no ad scripts here -->
+<div class="sticky top-0 z-40" style="background:#0c0a10ee;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1c">
+<div id="cur-root"></div>
+<header class="flex items-center justify-between px-4 py-2"><a href="index.html" class="bebas text-2xl grad">VICE CITY FUND</a>
+<nav class="flex items-center gap-3 text-sm"><a href="#setup" class="hidden sm:inline hover:text-pink-400">Setup</a><a href="support-ads.html" class="hidden sm:inline hover:text-pink-400">Free Support</a><button onclick="shareMission()" class="pill"><i class="fa-solid fa-share-nodes"></i> Share Mission</button></nav></header></div>
+
+<main class="max-w-6xl mx-auto px-4 pb-16">
+<section class="text-center py-12">
+<span class="mono inline-block text-xs sm:text-sm px-3 py-1 rounded-full border border-white/20 text-white/70">URGENT GAMER HEIST • TARGET: BEFORE 2027 COMES</span>
+<h1 class="text-5xl sm:text-8xl mt-6 leading-none">Help Me Play <span class="grad">GTA VI</span> Before 2027 Comes</h1>
+<div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-xl mx-auto mt-8" id="cd"></div></section>
+
+<section id="fund" class="grid lg:grid-cols-2 gap-6">
+<div class="glass p-5"><h2 class="text-3xl">Savings Target</h2>
+<p class="text-4xl bebas grad mt-1" data-usd="2250"></p>
+<div class="flex h-3 rounded-full overflow-hidden mt-3"><div style="width:94.2%;background:#ff2a85"></div><div style="width:5.8%;background:#7000ff"></div></div>
+<div class="flex justify-between text-xs mt-1 text-pink-200"><span>Core Setup <b data-usd="2120"></b> (94.2%)</span><span>PS Plus &amp; Buffer <b data-usd="130"></b> (5.8%)</span></div>
+<h3 class="text-xl mt-5 mb-2">Sponsorship Tiers</h3>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="tiers"></div></div>
+
+<div class="glass glow p-5 text-center">
+<p class="mono text-pink-300 animate-bounce"><i class="fa-solid fa-hand-point-down"></i> Tap Below To Support</p>
+<div class="flex justify-center py-8 overflow-hidden"><div class="rz" id="rzw"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U6gilcOE6fCQZu" async> </script> </form></div></div>
+<div id="diag" class="hidden text-left text-sm rounded-lg p-3 bg-yellow-500/10 border border-yellow-500/50 text-yellow-200"></div>
+<a href="support-ads.html" class="btn glow w-full mt-4 text-sm sm:text-base">Don't have money to pay? Watch some ads &amp; support for free! →</a></div>
+</section>
+
+<section id="setup" class="glass p-5 mt-8"><h2 class="text-3xl mb-3">GTA VI Complete Gaming Setup – Cost Summary</h2>
+<div class="overflow-x-auto"><table class="w-full text-sm" id="tbl"><tbody></tbody>
+<tfoot><tr class="border-t-2 border-pink-500 font-bold text-lg"><td colspan="2" class="py-3">Total Core Setup Cost</td><td class="text-right grad" data-usd="2120"></td></tr></tfoot></table></div></section>
+
+<section class="glass p-5 mt-8"><h2 class="text-3xl mb-3">Optional Expenses &amp; Savings Target</h2>
+<ul class="space-y-2 text-sm"><li class="flex justify-between"><span>PS Plus Extra/Essential (1 year, estimated)</span><b><span data-usd="80"></span>–<span data-usd="100"></span></b></li>
+<li class="flex justify-between"><span>Extra contingency &amp; tax buffer</span><b><span data-usd="50"></span>–<span data-usd="80"></span></b></li>
+<li class="flex justify-between text-lg border-t border-white/20 pt-2"><span>Recommended Total Savings Target</span><b class="grad" data-usd="2250"></b></li></ul>
+<p class="text-xs text-purple-200 mt-1"><i>Approximate all-inclusive budget with optional PS Plus and contingency.</i></p>
+<p class="text-sm mt-3 p-3 rounded bg-orange-500/10 border border-orange-500/40">Note: 5–6 hours of inverter/UPS battery backup must be confirmed through a proper battery-load calculation.</p></section>
+</main>
+<footer class="text-center text-xs text-purple-300 pb-8">© 2026 Vice City Fund • Not affiliated with Rockstar Games or Take-Two.</footer>
+<script src="common.js"></script>
+<script>
+const items=[['PS5 Slim Disc (1 controller included)',499],['Second DualSense controller',75],['27-inch QHD 144Hz+ gaming monitor',299],['Ergonomic gaming desk / table',149],['GTA VI game (Standard / Launch Edition)',70],['UPS / Battery backup power station + installation',499],['1-year high-speed Fiber Wi-Fi plan',240],['Ergonomic gaming chair',189],['Wireless gaming headset / headphones',65],['HDMI 2.1 cables, surge protector & accessories',35]];
+document.querySelector('#tbl tbody').innerHTML=items.map((x,i)=>`<tr class="border-b border-white/10" data-n="${x[0]}"><td class="py-2 pr-2 mono text-pink-300">${i+1}</td><td>${x[0]}</td><td class="text-right font-bold" data-usd="${x[1]}"></td></tr>`).join('');
+document.querySelectorAll('#tbl tbody tr').forEach(r=>r.onclick=()=>{document.querySelectorAll('#tbl tr.hl').forEach(e=>e.classList.remove('hl'));r.classList.add('hl');toast('Selected: '+r.dataset.n)});
+const tiers=[[10,'Launch Snacks'],[25,'HDMI 2.1 Kit'],[70,'Buy GTA VI'],[150,'Controller + Audio'],[299,'27" QHD Monitor'],[499,'PS5 Slim Disc']];
+document.getElementById('tiers').innerHTML=tiers.map(t=>`<button class="tier" data-l="${t[1]}"><b class="bebas text-2xl grad" data-usd="${t[0]}"></b><div class="text-xs">${t[1]}</div></button>`).join('');
+document.querySelectorAll('.tier').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tier').forEach(x=>x.classList.remove('on'));b.classList.add('on');toast('Tier: '+b.dataset.l+' — use the checkout button →')});
+const end=new Date(2026,11,31,23,59,59);
+function tick(){let s=Math.max(0,Math.floor((end-Date.now())/1000));const v=[['Days',Math.floor(s/86400)],['Hours',Math.floor(s/3600)%24],['Minutes',Math.floor(s/60)%60],['Seconds',s%60]];document.getElementById('cd').innerHTML=v.map(x=>`<div class="tbox"><div class="mono text-2xl sm:text-4xl grad">${String(x[1]).padStart(2,'0')}</div><div class="text-[10px] sm:text-xs uppercase">${x[0]}</div></div>`).join('')}
+tick();setInterval(tick,1000);
+initCurrency();
+const d=document.getElementById('diag');
+if(location.protocol==='file:'){d.classList.remove('hidden');d.innerHTML='<b>Opened locally (file://)</b> — Razorpay checkout needs http(s). Host the files or run a local server.'}
+setTimeout(()=>{if(!document.querySelector('#rzw form *:not(script)')){d.classList.remove('hidden');d.innerHTML+='<br><b>Button not loading?</b> Brave Shields or an ad-blocker may be blocking Razorpay. Disable it for this site and refresh.'}},5000);
+</script></body></html>

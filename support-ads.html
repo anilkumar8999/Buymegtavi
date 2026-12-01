@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch Ads &amp; Support – Vice City Fund</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="sticky top-0 z-40 px-4 py-2 flex items-center justify-between" style="background:#0c0a10ee;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1c">
+<a href="index.html" class="bebas text-2xl grad">VICE CITY FUND</a><a href="index.html" class="pill"><i class="fa-solid fa-arrow-left"></i> Back</a></div>
+<main class="max-w-4xl mx-auto px-4 pb-16">
+<div id="abk" class="hidden mt-6 p-4 rounded-xl text-sm" style="background:#14111b;border:1px solid #ff9a3c;color:#e8dfd0"><i class="fa-solid fa-heart text-pink-400"></i> <b>Ad blocker detected.</b> Sponsor ads are the only way this free option can help fund the setup, so we humbly request you to please turn off your ad blocker (or Brave Shields) for this page and refresh. If you'd rather keep it on, no problem at all: you can support directly with the payment button instead.<div class="mt-3 flex flex-col sm:flex-row gap-2"><button onclick="location.reload()" class="btn text-sm" style="background:#2a2336;color:#fff">I turned it off, refresh</button><a href="index.html#fund" class="btn text-sm">Pay with the payment button →</a></div></div>
+<div class="adsbox ad-banner pub_300x250" style="position:absolute;left:-9999px;height:10px;width:10px" id="bait">&nbsp;</div>
+<h1 class="text-4xl sm:text-6xl text-center mt-8">Watch Ads &amp; <span class="grad">Support For Free</span></h1>
+<div class="flex items-center justify-center gap-2 my-6 text-xs sm:text-sm" id="steps"></div>
+
+<section id="p1" class="glass p-5"><h2 class="text-3xl">Phase 1: Sponsor Visits</h2><p class="text-sm text-purple-200 mb-4">Open each sponsor and stay on their tab for 7 seconds, then return here.</p><div class="grid sm:grid-cols-2 gap-3" id="cards"></div>
+<button id="n1" class="btn w-full mt-5" disabled>Continue to Phase 2 →</button></section>
+
+<section id="p2" class="glass p-5 hidden"><div class="sticky top-14 z-30 flex items-center justify-between rounded-lg px-4 py-2 mb-4" style="background:#14111b;border:1px solid #ffffff1c"><span class="text-sm">Reading Timer</span><b id="t2" class="mono text-2xl grad">01:00</b></div>
+<div class="adslot mb-4">Sponsored • <a class="text-pink-300 underline" target="_blank" rel="noopener" href="https://uplcm.com/4/12375133">Visit sponsor</a></div>
+<article class="space-y-3 text-sm leading-relaxed text-purple-100 max-h-[28rem] overflow-y-auto pr-2" id="art"></article>
+<div class="adslot my-4">Sponsored • <a class="text-pink-300 underline" target="_blank" rel="noopener" href="https://uplcm.com/4/12375137">Visit sponsor</a></div>
+<button id="n2" class="btn w-full" disabled>Continue to Phase 3 →</button></section>
+
+<section id="p3" class="glass p-5 hidden"><h2 class="text-3xl">Phase 3: Bonus Multiplier</h2><p class="text-sm text-purple-200 mb-3">Stay on this page for 20 seconds. Optional bonus sponsors below boost your support.</p>
+<div class="text-center bebas text-6xl grad" id="t3">20</div><div class="grid sm:grid-cols-3 gap-2 my-4" id="bonus"></div>
+<button id="n3" class="btn w-full" disabled>Continue to Phase 4 (Final Claim) →</button></section>
+
+<section id="p4" class="glass p-5 hidden text-center"><h2 class="text-3xl">Phase 4: Final Confirmation</h2><div class="bebas text-6xl grad my-3" id="t4">10</div>
+<button id="claim" class="btn w-full" disabled>Claim Supporter Badge &amp; Finish</button>
+<div id="vip" class="hidden mt-5"><div class="glass glow p-6"><i class="fa-solid fa-crown text-4xl text-yellow-300"></i><h3 class="text-4xl grad mt-2">Official Vice City Ad-Supporter VIP Pass</h3>
+<input id="nm" placeholder="Your name (optional)" class="bg-black/40 rounded px-3 py-2 my-3 text-center outline-none w-full max-w-xs"><p id="vt" class="text-sm">Thank you for helping fund the GTA VI setup without spending a dime!</p></div>
+<div class="flex flex-col sm:flex-row gap-3 mt-4"><a href="index.html" class="btn flex-1">Return to Main Setup Page</a><button onclick="location.reload()" class="btn flex-1" style="background:#2a2336;color:#fff">Repeat Ad Support Run</button></div></div></section>
+</main><canvas id="cf" class="fixed inset-0 pointer-events-none z-50"></canvas>
+<script src="common.js"></script>
+<script>
+const LINKS=['12375133','12375137','12375136','12375138','12375135','12375235'].map(x=>'https://uplcm.com/4/'+x);
+const ST={};let phase=1;
+const $=id=>document.getElementById(id);
+function steps(){$('steps').innerHTML=[1,2,3,4].map(i=>`<span class="pill ${i<=phase?'on':''}">Phase ${i}</span>`).join('<span>→</span>')}
+function blocked(){$('abk').classList.remove('hidden')}
+setTimeout(()=>{const b=$('bait');if(!b||b.offsetHeight===0||getComputedStyle(b).display==='none')blocked()},1200);
+function zone(z,src){const s=document.createElement('script');s.dataset.zone=z;s.src=src;s.onerror=blocked;document.body.appendChild(s)}
+const loaded={};
+function ads(k){if(loaded[k])return;loaded[k]=1;
+ if(k==='base'){zone('12375241','https://n6wxm.com/vignette.min.js');zone('12375244','https://nap5k.com/tag.min.js')}
+ if(k==='multi'){const s=document.createElement('script');s.src='https://quge5.com/88/tag.min.js';s.dataset.zone='318510';s.async=true;s.onerror=blocked;s.setAttribute('data-cfasync','false');document.body.appendChild(s)}}
+function go(p){phase=p;[1,2,3,4].forEach(i=>$('p'+i).classList.toggle('hidden',i!==p));steps();scrollTo({top:0,behavior:'smooth'});
+ if(p>=2)ads('base');if(p>=3)ads('multi');
+ if(p===2)run2();if(p===3)count('t3',20,'n3',true);if(p===4)count('t4',10,'claim',true)}
+/* Phase 1 */
+$('cards').innerHTML=LINKS.map((l,i)=>`<div class="glass p-4" id="c${i}"><b>Sponsor #${i+1}</b><div class="text-xs text-purple-300 my-1" id="s${i}">Not visited</div><button class="btn w-full text-sm" onclick="visit(${i})">Open Sponsor <i class="fa-solid fa-arrow-up-right-from-square"></i></button></div>`).join('');
+let active=null;
+function visit(i){if(ST[i]==='done')return;window.open(LINKS[i],'_blank','noopener');active={i,t:Date.now(),away:false};ST[i]='wait';
+ clearInterval(visit.h);visit.h=setInterval(()=>{if(!active)return clearInterval(visit.h);const s=Math.max(0,5-Math.floor((Date.now()-active.t)/1000));$('s'+i).textContent='Stay on sponsor tab… '+s+'s'},500)}
+document.addEventListener('visibilitychange',()=>{if(!active)return;if(document.hidden){active.away=true;active.t=Date.now()}else if(active.away){const i=active.i,el=(Date.now()-active.t)/1000;clearInterval(visit.h);active=null;
+ if(el>=5){ST[i]='done';$('s'+i).innerHTML='<span class="text-green-400 font-bold">Completed ✓</span>';$('c'+i).classList.add('done');toast('Sponsor #'+(i+1)+' verified ✓');if(Object.values(ST).filter(v=>v==='done').length===6)$('n1').disabled=false}
+ else{ST[i]=null;$('s'+i).textContent='Not verified — retry';toast('Please stay on the sponsor page for at least 7 seconds to verify!')}}});
+$('n1').onclick=()=>go(2);
+/* Phase 2 */
+$('art').innerHTML=["Rockstar's return to Leonida is the biggest event in modern gaming. Grand Theft Auto VI takes players back to a neon-soaked, sun-bleached take on Vice City, the franchise's most iconic playground, and wraps it inside a state-sized map that mixes beaches, swamps, highways and dense urban sprawl.","Leonida itself is a fictional riff on Florida: canals, humid backcountry, flashy nightlife districts and sleepy coastal towns. Unlike earlier entries, the world is built to feel alive at every scale. Crowds react to you, weather rolls in off the ocean, and the road network stitches the districts together so seamlessly that a single drive can feel like a road movie.","Vice City proper is the star. Think packed boulevards, glowing signage, marinas full of yachts and back alleys where deals go quietly wrong. The density of detail rewards slow exploration, which is exactly why display quality matters. Reflections on wet streets, sunsets over the bay and long draw distances all look dramatically better on a sharp, high-refresh panel.","That is where a proper setup earns its keep. A 27-inch QHD 144Hz monitor offers far more pixel clarity than a basic 1080p screen, while the PS5 Slim's fast SSD keeps streaming in that huge map smooth. Add a good headset and you hear every engine rumble, radio station and street argument in full positional detail.","Comfort is the unsung hero. Open-world sessions run long, so an ergonomic chair and desk keep you sharp through marathon heists. A second DualSense controller turns the couch into a co-op room for friends, and stable fiber internet matters for online play and day-one patches.","Power matters too. A battery backup keeps the console alive through outages so you never lose progress mid-mission, though runtime always depends on a proper load calculation.","Put it all together and you get the way the game is meant to be seen: crisp, fluid, loud and comfortable. That is the mission behind this fund. Thanks for reading, your attention genuinely helps move it closer to launch day."].map(p=>`<p>${p}</p>`).join('');
+function run2(){let s=60;const t=setInterval(()=>{if(document.hidden)return;s--;$('t2').textContent='00:'+String(s).padStart(2,'0');if(s<=0){clearInterval(t);$('n2').disabled=false;toast('Reading complete ✓')}},1000)}
+$('n2').onclick=()=>go(3);
+/* Phase 3/4 */
+$('bonus').innerHTML=[0,1,2].map(i=>`<a class="btn text-sm" target="_blank" rel="noopener" href="${LINKS[i+3]}">Bonus Sponsor ${i+1}</a>`).join('');
+function count(id,n,btn){$(id).textContent=n;const t=setInterval(()=>{n--;$(id).textContent=Math.max(n,0);if(n<=0){clearInterval(t);$(btn).disabled=false;toast('Unlocked ✓')}},1000)}
+$('n3').onclick=()=>go(4);
+$('claim').onclick=()=>{$('claim').classList.add('hidden');$('vip').classList.remove('hidden');confetti()};
+$('nm').oninput=e=>$('vt').textContent=(e.target.value?e.target.value+', t':'T')+'hank you for helping fund the GTA VI setup without spending a dime!';
+function confetti(){const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff2a85','#ff7b00','#ffd23f','#7000ff'],P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20,v:2+Math.random()*4,s:4+Math.random()*6,c:cols[Math.random()*4|0]}));let f=0;(function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)});if(f++<260)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+steps();
+</script></body></html>
